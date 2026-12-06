@@ -44,4 +44,5 @@ flutter:
   uses-material-design: true
   generate: true
   assets:
+    - assets/logo.png
     - windows/runner/resources/app_icon.ico
