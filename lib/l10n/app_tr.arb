@@ -1,0 +1,160 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Pomoflow",
+  "navFocus": "Odak",
+  "navWeekly": "Haftalık",
+  "navSettings": "Ayarlar",
+
+  "modeFlowtime": "Flowtime",
+  "modePomodoro": "Pomodoro",
+
+  "phaseFocus": "Odak",
+  "phaseBreak": "Mola",
+  "phaseLongBreak": "Uzun Mola",
+
+  "actionStart": "Başlat",
+  "actionStop": "Bitir",
+  "actionPause": "Duraklat",
+  "actionResume": "Devam Et",
+  "actionSkipBreak": "Molayı atla",
+  "actionEndBreak": "Molayı bitir",
+  "actionStartNext": "Yeni seans",
+  "actionCancel": "Vazgeç",
+  "actionSave": "Kaydet",
+  "actionDelete": "Sil",
+  "actionEdit": "Düzenle",
+  "actionAdd": "Ekle",
+
+  "tagNone": "Etiketsiz",
+  "tagSelectLabel": "Etiket",
+  "tagAddHint": "Yeni etiket adı...",
+  "tagDeleteConfirmTitle": "Etiketi sil",
+  "tagDeleteConfirmBody": "Bu etiket kaldırılacak; geçmiş seanslarınız korunacaktır.",
+
+  "flowtimeThresholdsLabel": "Sessiz eşikler",
+  "flowtimeThresholdMinutes": "{minutes} dk",
+  "@flowtimeThresholdMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "flowtimeBreakSuggestion": "Önerilen mola: {minutes} dk",
+  "@flowtimeBreakSuggestion": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakAdjustMinus": "-2 dk",
+  "breakAdjustPlus": "+2 dk",
+
+  "pomodoroCycleLabel": "Döngü {current} / {total}",
+  "@pomodoroCycleLabel": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "interruptionInternal": "İç kesinti",
+  "interruptionExternal": "Dış kesinti",
+  "interruptionCount": "{count} kesinti",
+  "@interruptionCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "voidSessionAction": "Seansı iptal et",
+  "voidSessionDialogTitle": "Dış kesinti — seansı iptal et?",
+  "voidSessionDialogBody": "Pomodoro bölünmezlik ilkesine göre kesilen seans iptal olarak işaretlenir ve tamamlanan odak süresine eklenmez.",
+  "voidSessionConfirm": "İptal olarak işaretle",
+  "voidSessionKeepGoing": "Devam et",
+
+  "breakReflectionPrompt": "Bu {minutes} dakikada ne yaptın?",
+  "@breakReflectionPrompt": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "breakReflectionHint": "Kısa bir not bırak (opsiyonel, 1–2 cümle)...",
+  "breakReflectionSaved": "Not kaydedildi",
+  "sessionTooShortNotice": "1 dakikadan kısa seans kaydedilmedi.",
+
+  "weeklyThisWeek": "Bu hafta",
+  "weeklyPreviousWeek": "Önceki hafta",
+  "weeklyNextWeek": "Sonraki hafta",
+  "weeklyMetricTotalTime": "Toplam Süre",
+  "weeklyMetricSessions": "Seans",
+  "weeklyMetricAvgFlow": "Ort. Akış",
+  "weeklyChartTitle": "Günlük Dağılım",
+  "weeklyFilterClear": "Filtreyi kaldır",
+  "weeklyEmptyTitle": "Bu haftada henüz kayıt yok",
+  "weeklyEmptySubtitle": "İlk odak seansını tamamladığında özet ve notların burada görünecek.",
+  "weeklyReflectionTitle": "Haftalık değerlendirme",
+  "weeklyReflectionHint": "Bu hafta nasıl geçti, gelecek hafta neyi değiştireceksin?",
+  "weeklyExportTooltip": "Dışa aktar",
+  "weeklyExportCsv": "CSV olarak dışa aktar",
+  "weeklyExportMarkdown": "Markdown olarak dışa aktar",
+  "weeklyExportSuccess": "Dışa aktarıldı: {path}",
+  "@weeklyExportSuccess": {
+    "placeholders": {
+      "path": { "type": "String" }
+    }
+  },
+  "weeklyExportError": "Dışa aktarma başarısız oldu.",
+  "sessionEditTitle": "Seansı düzenle",
+  "sessionNoteLabel": "Not",
+  "sessionVoidedBadge": "İptal",
+  "sessionDeleteConfirmTitle": "Seansı sil",
+  "sessionDeleteConfirmBody": "Bu odak kaydı haftalık özetten kaldırılacak.",
+
+  "settingsSectionAppearance": "Görünüm",
+  "settingsThemeLabel": "Tema",
+  "settingsThemeSystem": "Sistem",
+  "settingsThemeLight": "Sıcak Kâğıt",
+  "settingsThemeDark": "Saf Kömür",
+
+  "settingsSectionFlowtime": "Flowtime",
+  "settingsBreakFormulaLabel": "Mola hesabı",
+  "settingsBreakFormulaRatio20": "%20 oran (her 5 dk → 1 dk)",
+  "settingsBreakFormulaReadBivens": "Zoe Read-Bivens tablosu",
+  "settingsBreakFormulaReadBivensDesc": "≤25→5, 25–50→8, 50–90→10, >90→15 dk",
+
+  "settingsSectionPomodoro": "Pomodoro",
+  "settingsPomodoroPresetLabel": "Süre önayarı",
+  "settingsPomodoroLongBreakLabel": "Uzun mola (4 döngüde bir)",
+  "settingsMinutesUnit": "{minutes} dk",
+  "@settingsMinutesUnit": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+
+  "settingsSectionTags": "Etiketler",
+  "settingsSectionSync": "Senkronizasyon",
+  "settingsSyncPhase2Note": "Uçtan uca şifreli (XChaCha20-Poly1305) cihaz eşleştirme Faz 2 ile etkinleştirilecek.",
+
+  "durationHoursMinutes": "{hours} sa {minutes} dk",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": { "type": "int" },
+      "minutes": { "type": "int" }
+    }
+  },
+  "durationMinutesOnly": "{minutes} dk",
+  "@durationMinutesOnly": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+
+  "weekdayMonShort": "Pzt",
+  "weekdayTueShort": "Sal",
+  "weekdayWedShort": "Çar",
+  "weekdayThuShort": "Per",
+  "weekdayFriShort": "Cum",
+  "weekdaySatShort": "Cmt",
+  "weekdaySunShort": "Paz"
+}
