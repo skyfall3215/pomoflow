@@ -1,10 +1,14 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/pomoflow_tokens.dart';
 import '../../../data/providers.dart';
+import '../../../data/settings/app_settings.dart';
 import '../../../l10n/app_localizations.dart';
 import '../settings/presentation/settings_screen.dart';
+import '../timer/domain/timer_controller.dart';
+import '../timer/domain/timer_state.dart';
 import '../timer/presentation/focus_screen.dart';
 import '../weekly/presentation/weekly_screen.dart';
 
@@ -23,6 +27,21 @@ class _AppShellState extends ConsumerState<AppShell> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(syncControllerProvider.notifier).syncNow();
+      unawaited(
+        ref.read(platformTimerBridgeProvider).initialize(
+              onStartFlowtime: () {
+                final ctrl = ref.read(timerControllerProvider.notifier);
+                ctrl.setMode(FocusMode.flowtime);
+                ctrl.startFocus();
+              },
+              onStopFocus: () =>
+                  unawaited(ref.read(timerControllerProvider.notifier).stopFocus()),
+              onSkipBreak: () => unawaited(
+                ref.read(timerControllerProvider.notifier).endOrSkipBreak(),
+              ),
+              shouldCloseToTray: () => ref.read(settingsProvider).closeToTray,
+            ),
+      );
     });
   }
 
@@ -34,6 +53,12 @@ class _AppShellState extends ConsumerState<AppShell> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<TimerState>(timerControllerProvider, (_, next) {
+      unawaited(
+        ref.read(platformTimerBridgeProvider).onTimerStateChanged(next),
+      );
+    });
+
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
     final isWide = MediaQuery.sizeOf(context).width >= 680;

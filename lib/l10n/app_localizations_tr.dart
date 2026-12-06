@@ -342,6 +342,49 @@ class AppLocalizationsTr extends AppLocalizations {
       'Firebase Spark bağlantısı için --dart-define=FIREBASE_PROJECT_ID=... ve FIREBASE_API_KEY=... ile derleyin.';
 
   @override
+  String get settingsSectionDesktop => 'Masaüstü';
+
+  @override
+  String get settingsCloseToTrayLabel => 'Kapatınca sistem tepsisine küçült';
+
+  @override
+  String get settingsCloseToTrayDesc =>
+      'Pencere kapatıldığında sayaç arka planda çalışmaya devam eder.';
+
+  @override
+  String get trayShowHide => 'Göster / Gizle';
+
+  @override
+  String get trayStartFlowtime => 'Flowtime başlat';
+
+  @override
+  String get trayStopAndBreak => 'Bitir ve molaya geç';
+
+  @override
+  String get trayQuit => 'Çıkış';
+
+  @override
+  String notifFocusRunning(String mode) {
+    return '$mode devam ediyor';
+  }
+
+  @override
+  String get notifBreakRunning => 'Mola devam ediyor';
+
+  @override
+  String get notifPomodoroDoneTitle => 'Pomodoro tamamlandı';
+
+  @override
+  String get notifPomodoroDoneBody =>
+      'Mola başladı — bu seansta ne yaptığını not edebilirsin.';
+
+  @override
+  String get notifBreakDoneTitle => 'Mola bitti';
+
+  @override
+  String get notifBreakDoneBody => 'Yeni bir odak seansına hazırsın.';
+
+  @override
   String durationHoursMinutes(int hours, int minutes) {
     return '$hours sa $minutes dk';
   }

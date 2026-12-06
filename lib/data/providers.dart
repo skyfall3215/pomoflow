@@ -12,6 +12,7 @@ import 'sync/firebase_config.dart';
 import 'sync/firestore_rest_client.dart';
 import 'sync/sync_controller.dart';
 import 'sync/sync_engine.dart';
+import '../platform/platform_timer_bridge.dart';
 
 final clockProvider = Provider<Clock>((ref) => const SystemClock());
 
@@ -61,6 +62,11 @@ class SettingsController extends StateNotifier<AppSettings> {
 
   Future<void> setSelectedTagId(String? tagId) async {
     state = state.copyWith(selectedTagId: () => tagId);
+    await _repo.save(state);
+  }
+
+  Future<void> setCloseToTray(bool value) async {
+    state = state.copyWith(closeToTray: value);
     await _repo.save(state);
   }
 }
@@ -119,4 +125,10 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
 final syncControllerProvider =
     StateNotifierProvider<SyncController, SyncUiState>((ref) {
   return SyncController(ref.watch(syncEngineProvider));
+});
+
+// --- Phase 3: Platform Native Bridge (Windows Tray / Android Foreground) ---
+
+final platformTimerBridgeProvider = Provider<PlatformTimerBridge>((ref) {
+  return const NoopPlatformTimerBridge();
 });

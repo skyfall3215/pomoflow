@@ -13,6 +13,7 @@ class SettingsRepository {
   static const _kPomodoroPreset = 'settings.pomodoro_preset';
   static const _kPomodoroLongBreak = 'settings.pomodoro_long_break_minutes';
   static const _kSelectedTagId = 'settings.selected_tag_id';
+  static const _kCloseToTray = 'settings.close_to_tray';
 
   AppSettings load() {
     final themeStr = _prefs.getString(_kThemeMode);
@@ -32,6 +33,7 @@ class SettingsRepository {
       pomodoroLongBreakMinutes:
           (_prefs.getInt(_kPomodoroLongBreak) ?? 15).clamp(15, 30),
       selectedTagId: _prefs.getString(_kSelectedTagId),
+      closeToTray: _prefs.getBool(_kCloseToTray) ?? true,
     );
   }
 
@@ -48,6 +50,7 @@ class SettingsRepository {
     );
     await _prefs.setString(_kPomodoroPreset, settings.pomodoroPreset.label);
     await _prefs.setInt(_kPomodoroLongBreak, settings.pomodoroLongBreakMinutes);
+    await _prefs.setBool(_kCloseToTray, settings.closeToTray);
     if (settings.selectedTagId == null) {
       await _prefs.remove(_kSelectedTagId);
     } else {

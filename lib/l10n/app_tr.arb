@@ -164,6 +164,25 @@
   "syncPairedSuccess": "Cihaz eşleştirildi; veriler birleştiriliyor.",
   "syncFirebaseConfigHint": "Firebase Spark bağlantısı için --dart-define=FIREBASE_PROJECT_ID=... ve FIREBASE_API_KEY=... ile derleyin.",
 
+  "settingsSectionDesktop": "Masaüstü",
+  "settingsCloseToTrayLabel": "Kapatınca sistem tepsisine küçült",
+  "settingsCloseToTrayDesc": "Pencere kapatıldığında sayaç arka planda çalışmaya devam eder.",
+  "trayShowHide": "Göster / Gizle",
+  "trayStartFlowtime": "Flowtime başlat",
+  "trayStopAndBreak": "Bitir ve molaya geç",
+  "trayQuit": "Çıkış",
+  "notifFocusRunning": "{mode} devam ediyor",
+  "@notifFocusRunning": {
+    "placeholders": {
+      "mode": { "type": "String" }
+    }
+  },
+  "notifBreakRunning": "Mola devam ediyor",
+  "notifPomodoroDoneTitle": "Pomodoro tamamlandı",
+  "notifPomodoroDoneBody": "Mola başladı — bu seansta ne yaptığını not edebilirsin.",
+  "notifBreakDoneTitle": "Mola bitti",
+  "notifBreakDoneBody": "Yeni bir odak seansına hazırsın.",
+
   "durationHoursMinutes": "{hours} sa {minutes} dk",
   "@durationHoursMinutes": {
     "placeholders": {

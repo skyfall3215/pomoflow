@@ -52,6 +52,7 @@ class AppSettings {
     this.pomodoroPreset = PomodoroPreset.p25_5,
     this.pomodoroLongBreakMinutes = 15,
     this.selectedTagId,
+    this.closeToTray = true,
   });
 
   final ThemeMode themeMode;
@@ -60,6 +61,7 @@ class AppSettings {
   final PomodoroPreset pomodoroPreset;
   final int pomodoroLongBreakMinutes; // 15..30
   final String? selectedTagId;
+  final bool closeToTray;
 
   AppSettings copyWith({
     ThemeMode? themeMode,
@@ -68,6 +70,7 @@ class AppSettings {
     PomodoroPreset? pomodoroPreset,
     int? pomodoroLongBreakMinutes,
     String? Function()? selectedTagId,
+    bool? closeToTray,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -78,6 +81,7 @@ class AppSettings {
           pomodoroLongBreakMinutes ?? this.pomodoroLongBreakMinutes,
       selectedTagId:
           selectedTagId != null ? selectedTagId() : this.selectedTagId,
+      closeToTray: closeToTray ?? this.closeToTray,
     );
   }
 }

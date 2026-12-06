@@ -700,6 +700,84 @@ abstract class AppLocalizations {
   /// **'Firebase Spark bağlantısı için --dart-define=FIREBASE_PROJECT_ID=... ve FIREBASE_API_KEY=... ile derleyin.'**
   String get syncFirebaseConfigHint;
 
+  /// No description provided for @settingsSectionDesktop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Masaüstü'**
+  String get settingsSectionDesktop;
+
+  /// No description provided for @settingsCloseToTrayLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapatınca sistem tepsisine küçült'**
+  String get settingsCloseToTrayLabel;
+
+  /// No description provided for @settingsCloseToTrayDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pencere kapatıldığında sayaç arka planda çalışmaya devam eder.'**
+  String get settingsCloseToTrayDesc;
+
+  /// No description provided for @trayShowHide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Göster / Gizle'**
+  String get trayShowHide;
+
+  /// No description provided for @trayStartFlowtime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Flowtime başlat'**
+  String get trayStartFlowtime;
+
+  /// No description provided for @trayStopAndBreak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitir ve molaya geç'**
+  String get trayStopAndBreak;
+
+  /// No description provided for @trayQuit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkış'**
+  String get trayQuit;
+
+  /// No description provided for @notifFocusRunning.
+  ///
+  /// In tr, this message translates to:
+  /// **'{mode} devam ediyor'**
+  String notifFocusRunning(String mode);
+
+  /// No description provided for @notifBreakRunning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mola devam ediyor'**
+  String get notifBreakRunning;
+
+  /// No description provided for @notifPomodoroDoneTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pomodoro tamamlandı'**
+  String get notifPomodoroDoneTitle;
+
+  /// No description provided for @notifPomodoroDoneBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mola başladı — bu seansta ne yaptığını not edebilirsin.'**
+  String get notifPomodoroDoneBody;
+
+  /// No description provided for @notifBreakDoneTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mola bitti'**
+  String get notifBreakDoneTitle;
+
+  /// No description provided for @notifBreakDoneBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni bir odak seansına hazırsın.'**
+  String get notifBreakDoneBody;
+
   /// No description provided for @durationHoursMinutes.
   ///
   /// In tr, this message translates to:

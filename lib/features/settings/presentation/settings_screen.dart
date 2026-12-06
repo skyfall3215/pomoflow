@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -276,6 +277,25 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             const _SettingsCard(
               child: SyncSection(),
             ),
+            if (Platform.isWindows) ...[
+              const SizedBox(height: 24),
+              _SectionHeader(title: l10n.settingsSectionDesktop),
+              _SettingsCard(
+                child: SwitchListTile(
+                  title: Text(
+                    l10n.settingsCloseToTrayLabel,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  subtitle: Text(
+                    l10n.settingsCloseToTrayDesc,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  value: settings.closeToTray,
+                  activeTrackColor: tokens.focus,
+                  onChanged: settingsCtrl.setCloseToTray,
+                ),
+              ),
+            ],
             const SizedBox(height: 32),
           ],
         ),

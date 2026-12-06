@@ -16,6 +16,8 @@ class TimerController extends StateNotifier<TimerState> {
     required this._clock,
     required AppSettings Function() readSettings,
     this.onDataMutated,
+    this.onPomodoroCompleted,
+    this.onBreakCompleted,
     this.minSavedSessionSeconds = 60,
     Uuid? uuid,
   })  : _db = database,
@@ -27,6 +29,8 @@ class TimerController extends StateNotifier<TimerState> {
   final Clock _clock;
   final AppSettings Function() _readSettings;
   final void Function()? onDataMutated;
+  final void Function()? onPomodoroCompleted;
+  final void Function()? onBreakCompleted;
   final int minSavedSessionSeconds;
   final Uuid _uuid;
 
@@ -296,6 +300,7 @@ class TimerController extends StateNotifier<TimerState> {
         }
         if (remaining <= 0) {
           await stopFocus(voided: false);
+          onPomodoroCompleted?.call();
         }
       }
     } else if (state.isBreaking) {
@@ -310,6 +315,7 @@ class TimerController extends StateNotifier<TimerState> {
       }
       if (remaining <= 0) {
         await endOrSkipBreak();
+        onBreakCompleted?.call();
       }
     }
   }
@@ -353,11 +359,14 @@ class TimerController extends StateNotifier<TimerState> {
 
 final timerControllerProvider =
     StateNotifierProvider<TimerController, TimerState>((ref) {
+  final bridge = ref.watch(platformTimerBridgeProvider);
   final controller = TimerController(
     database: ref.watch(appDatabaseProvider),
     clock: ref.watch(clockProvider),
     readSettings: () => ref.read(settingsProvider),
     onDataMutated: () => ref.read(syncControllerProvider.notifier).scheduleSync(),
+    onPomodoroCompleted: () => unawaited(bridge.notifyPomodoroCompleted()),
+    onBreakCompleted: () => unawaited(bridge.notifyBreakCompleted()),
   );
   ref.listen<AppSettings>(settingsProvider, (prev, next) {
     if (prev?.pomodoroPreset != next.pomodoroPreset) {
