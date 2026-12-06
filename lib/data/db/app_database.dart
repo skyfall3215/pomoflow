@@ -89,7 +89,8 @@ class AppDatabase extends _$AppDatabase {
       );
 
   Future<void> _seedDefaultTags() async {
-    final nowMs = DateTime.now().toUtc().millisecondsSinceEpoch;
+    // Seed with epoch 0 so default tags never overwrite user edits/deletions
+    // synced from another paired device via LWW.
     await batch((b) {
       for (final (id, name, order) in DefaultTags.entries) {
         b.insert(
@@ -98,7 +99,7 @@ class AppDatabase extends _$AppDatabase {
             id: id,
             name: name,
             sortOrder: Value(order),
-            updatedAt: nowMs,
+            updatedAt: 0,
             deleted: const Value(false),
             syncDirty: const Value(false),
           ),
@@ -280,5 +281,81 @@ class AppDatabase extends _$AppDatabase {
         syncDirty: const Value(true),
       ),
     );
+  }
+
+  // --- Sync Helpers (LWW + Tombstones) ---
+
+  Future<List<Tag>> getDirtyTags() =>
+      (select(tags)..where((t) => t.syncDirty.equals(true))).get();
+
+  Future<void> clearTagDirty(String id, int expectedUpdatedAt) async {
+    await (update(tags)
+          ..where(
+            (t) => t.id.equals(id) & t.updatedAt.equals(expectedUpdatedAt),
+          ))
+        .write(const TagsCompanion(syncDirty: Value(false)));
+  }
+
+  Future<bool> mergeRemoteTag(TagsCompanion remote) async {
+    final existing = await (select(tags)
+          ..where((t) => t.id.equals(remote.id.value)))
+        .getSingleOrNull();
+    if (existing != null && existing.updatedAt >= remote.updatedAt.value) {
+      return false;
+    }
+    await into(tags).insertOnConflictUpdate(remote);
+    return true;
+  }
+
+  Future<List<FocusSession>> getDirtySessions() =>
+      (select(focusSessions)..where((s) => s.syncDirty.equals(true))).get();
+
+  Future<void> clearSessionDirty(String id, int expectedUpdatedAt) async {
+    await (update(focusSessions)
+          ..where(
+            (s) => s.id.equals(id) & s.updatedAt.equals(expectedUpdatedAt),
+          ))
+        .write(const FocusSessionsCompanion(syncDirty: Value(false)));
+  }
+
+  Future<bool> mergeRemoteSession(FocusSessionsCompanion remote) async {
+    final existing = await (select(focusSessions)
+          ..where((s) => s.id.equals(remote.id.value)))
+        .getSingleOrNull();
+    if (existing != null && existing.updatedAt >= remote.updatedAt.value) {
+      return false;
+    }
+    await into(focusSessions).insertOnConflictUpdate(remote);
+    return true;
+  }
+
+  Future<List<WeeklyReview>> getDirtyWeeklyReviews() =>
+      (select(weeklyReviews)..where((r) => r.syncDirty.equals(true))).get();
+
+  Future<void> clearWeeklyReviewDirty(String id, int expectedUpdatedAt) async {
+    await (update(weeklyReviews)
+          ..where(
+            (r) => r.id.equals(id) & r.updatedAt.equals(expectedUpdatedAt),
+          ))
+        .write(const WeeklyReviewsCompanion(syncDirty: Value(false)));
+  }
+
+  Future<bool> mergeRemoteWeeklyReview(WeeklyReviewsCompanion remote) async {
+    final existing = await (select(weeklyReviews)
+          ..where((r) => r.id.equals(remote.id.value)))
+        .getSingleOrNull();
+    if (existing != null && existing.updatedAt >= remote.updatedAt.value) {
+      return false;
+    }
+    await into(weeklyReviews).insertOnConflictUpdate(remote);
+    return true;
+  }
+
+  Future<void> markAllSyncDirty() async {
+    await update(tags).write(const TagsCompanion(syncDirty: Value(true)));
+    await update(focusSessions)
+        .write(const FocusSessionsCompanion(syncDirty: Value(true)));
+    await update(weeklyReviews)
+        .write(const WeeklyReviewsCompanion(syncDirty: Value(true)));
   }
 }

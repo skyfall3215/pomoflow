@@ -133,8 +133,36 @@
   },
 
   "settingsSectionTags": "Etiketler",
-  "settingsSectionSync": "Senkronizasyon",
-  "settingsSyncPhase2Note": "Uçtan uca şifreli (XChaCha20-Poly1305) cihaz eşleştirme Faz 2 ile etkinleştirilecek.",
+  "settingsSectionSync": "Senkronizasyon (E2EE)",
+  "settingsSyncPhase2Note": "Uçtan uca şifreli (XChaCha20-Poly1305) cihaz eşleştirme etkin.",
+  "syncStatusIdle": "Hazır",
+  "syncStatusNotConfigured": "Firebase yapılandırılmadı",
+  "syncStatusSyncing": "Eşitleniyor...",
+  "syncStatusSuccess": "Son eşitleme: {time}",
+  "@syncStatusSuccess": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "syncStatusError": "Eşitleme hatası: {message}",
+  "@syncStatusError": {
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+  "syncNowAction": "Şimdi eşitle",
+  "syncShowDeviceAction": "Bu cihazı göster (QR / Kod)",
+  "syncPairDeviceAction": "Başka cihazı bağla",
+  "syncScanQrAction": "QR kod tara",
+  "syncRecoveryCodeLabel": "Kurtarma kodu",
+  "syncRecoveryCodeHint": "XXXX-XXXX-XXXX-...",
+  "syncCopyCodeAction": "Kodu kopyala",
+  "syncCodeCopied": "Kurtarma kodu panoya kopyalandı.",
+  "syncSecurityWarning": "Bu QR ve kurtarma kodu tüm şifreli verilerinizi çözer. Ekran görüntüsü almayın ve kimseyle paylaşmayın.",
+  "syncPairConfirmAction": "Bağla ve eşitle",
+  "syncInvalidCode": "Geçersiz kurtarma kodu veya QR verisi.",
+  "syncPairedSuccess": "Cihaz eşleştirildi; veriler birleştiriliyor.",
+  "syncFirebaseConfigHint": "Firebase Spark bağlantısı için --dart-define=FIREBASE_PROJECT_ID=... ve FIREBASE_API_KEY=... ile derleyin.",
 
   "durationHoursMinutes": "{hours} sa {minutes} dk",
   "@durationHoursMinutes": {

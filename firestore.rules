@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Pomoflow Zero-Knowledge E2EE Firestore Security Rules (Firebase Spark Plan)
+// Only authenticated (Anonymous Auth) clients may read/write opaque ciphertext envelopes
+// inside `/vaults/{vaultId}/entries/{entryId}`. Root `/vaults` listing is forbidden.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /vaults/{vaultId}/entries/{entryId} {
+      allow read: if request.auth != null
+                  && vaultId.size() >= 16
+                  && vaultId.size() <= 64;
+
+      allow create, update: if request.auth != null
+                            && vaultId.size() >= 16
+                            && vaultId.size() <= 64
+                            && request.resource.data.keys().hasOnly([
+                              'ciphertext',
+                              'nonce',
+                              'updatedAt',
+                              'deleted',
+                              'schemaVersion'
+                            ])
+                            && request.resource.data.ciphertext is string
+                            && request.resource.data.ciphertext.size() <= 65536
+                            && request.resource.data.nonce is string
+                            && request.resource.data.nonce.size() >= 16
+                            && request.resource.data.nonce.size() <= 64
+                            && request.resource.data.updatedAt is int
+                            && request.resource.data.deleted is bool
+                            && request.resource.data.schemaVersion is int;
+
+      allow delete: if false; // Deletions use `deleted: true` tombstones.
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

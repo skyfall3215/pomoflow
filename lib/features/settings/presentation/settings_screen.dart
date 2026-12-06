@@ -8,6 +8,7 @@ import '../../../data/db/app_database.dart';
 import '../../../data/providers.dart';
 import '../../../data/settings/app_settings.dart';
 import '../../../l10n/app_localizations.dart';
+import 'sync_section.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -270,16 +271,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
             const SizedBox(height: 24),
 
-            // Sync (Phase 2 preview)
+            // Zero-knowledge E2EE Sync
             _SectionHeader(title: l10n.settingsSectionSync),
-            _SettingsCard(
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Text(
-                  l10n.settingsSyncPhase2Note,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ),
+            const _SettingsCard(
+              child: SyncSection(),
             ),
             const SizedBox(height: 32),
           ],

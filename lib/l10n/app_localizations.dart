@@ -583,14 +583,122 @@ abstract class AppLocalizations {
   /// No description provided for @settingsSectionSync.
   ///
   /// In tr, this message translates to:
-  /// **'Senkronizasyon'**
+  /// **'Senkronizasyon (E2EE)'**
   String get settingsSectionSync;
 
   /// No description provided for @settingsSyncPhase2Note.
   ///
   /// In tr, this message translates to:
-  /// **'Uçtan uca şifreli (XChaCha20-Poly1305) cihaz eşleştirme Faz 2 ile etkinleştirilecek.'**
+  /// **'Uçtan uca şifreli (XChaCha20-Poly1305) cihaz eşleştirme etkin.'**
   String get settingsSyncPhase2Note;
+
+  /// No description provided for @syncStatusIdle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır'**
+  String get syncStatusIdle;
+
+  /// No description provided for @syncStatusNotConfigured.
+  ///
+  /// In tr, this message translates to:
+  /// **'Firebase yapılandırılmadı'**
+  String get syncStatusNotConfigured;
+
+  /// No description provided for @syncStatusSyncing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşitleniyor...'**
+  String get syncStatusSyncing;
+
+  /// No description provided for @syncStatusSuccess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son eşitleme: {time}'**
+  String syncStatusSuccess(String time);
+
+  /// No description provided for @syncStatusError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşitleme hatası: {message}'**
+  String syncStatusError(String message);
+
+  /// No description provided for @syncNowAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi eşitle'**
+  String get syncNowAction;
+
+  /// No description provided for @syncShowDeviceAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazı göster (QR / Kod)'**
+  String get syncShowDeviceAction;
+
+  /// No description provided for @syncPairDeviceAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka cihazı bağla'**
+  String get syncPairDeviceAction;
+
+  /// No description provided for @syncScanQrAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'QR kod tara'**
+  String get syncScanQrAction;
+
+  /// No description provided for @syncRecoveryCodeLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurtarma kodu'**
+  String get syncRecoveryCodeLabel;
+
+  /// No description provided for @syncRecoveryCodeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'XXXX-XXXX-XXXX-...'**
+  String get syncRecoveryCodeHint;
+
+  /// No description provided for @syncCopyCodeAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodu kopyala'**
+  String get syncCopyCodeAction;
+
+  /// No description provided for @syncCodeCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurtarma kodu panoya kopyalandı.'**
+  String get syncCodeCopied;
+
+  /// No description provided for @syncSecurityWarning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu QR ve kurtarma kodu tüm şifreli verilerinizi çözer. Ekran görüntüsü almayın ve kimseyle paylaşmayın.'**
+  String get syncSecurityWarning;
+
+  /// No description provided for @syncPairConfirmAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağla ve eşitle'**
+  String get syncPairConfirmAction;
+
+  /// No description provided for @syncInvalidCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçersiz kurtarma kodu veya QR verisi.'**
+  String get syncInvalidCode;
+
+  /// No description provided for @syncPairedSuccess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihaz eşleştirildi; veriler birleştiriliyor.'**
+  String get syncPairedSuccess;
+
+  /// No description provided for @syncFirebaseConfigHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Firebase Spark bağlantısı için --dart-define=FIREBASE_PROJECT_ID=... ve FIREBASE_API_KEY=... ile derleyin.'**
+  String get syncFirebaseConfigHint;
 
   /// No description provided for @durationHoursMinutes.
   ///

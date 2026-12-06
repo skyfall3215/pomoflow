@@ -274,11 +274,72 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsSectionTags => 'Etiketler';
 
   @override
-  String get settingsSectionSync => 'Senkronizasyon';
+  String get settingsSectionSync => 'Senkronizasyon (E2EE)';
 
   @override
   String get settingsSyncPhase2Note =>
-      'Uçtan uca şifreli (XChaCha20-Poly1305) cihaz eşleştirme Faz 2 ile etkinleştirilecek.';
+      'Uçtan uca şifreli (XChaCha20-Poly1305) cihaz eşleştirme etkin.';
+
+  @override
+  String get syncStatusIdle => 'Hazır';
+
+  @override
+  String get syncStatusNotConfigured => 'Firebase yapılandırılmadı';
+
+  @override
+  String get syncStatusSyncing => 'Eşitleniyor...';
+
+  @override
+  String syncStatusSuccess(String time) {
+    return 'Son eşitleme: $time';
+  }
+
+  @override
+  String syncStatusError(String message) {
+    return 'Eşitleme hatası: $message';
+  }
+
+  @override
+  String get syncNowAction => 'Şimdi eşitle';
+
+  @override
+  String get syncShowDeviceAction => 'Bu cihazı göster (QR / Kod)';
+
+  @override
+  String get syncPairDeviceAction => 'Başka cihazı bağla';
+
+  @override
+  String get syncScanQrAction => 'QR kod tara';
+
+  @override
+  String get syncRecoveryCodeLabel => 'Kurtarma kodu';
+
+  @override
+  String get syncRecoveryCodeHint => 'XXXX-XXXX-XXXX-...';
+
+  @override
+  String get syncCopyCodeAction => 'Kodu kopyala';
+
+  @override
+  String get syncCodeCopied => 'Kurtarma kodu panoya kopyalandı.';
+
+  @override
+  String get syncSecurityWarning =>
+      'Bu QR ve kurtarma kodu tüm şifreli verilerinizi çözer. Ekran görüntüsü almayın ve kimseyle paylaşmayın.';
+
+  @override
+  String get syncPairConfirmAction => 'Bağla ve eşitle';
+
+  @override
+  String get syncInvalidCode => 'Geçersiz kurtarma kodu veya QR verisi.';
+
+  @override
+  String get syncPairedSuccess =>
+      'Cihaz eşleştirildi; veriler birleştiriliyor.';
+
+  @override
+  String get syncFirebaseConfigHint =>
+      'Firebase Spark bağlantısı için --dart-define=FIREBASE_PROJECT_ID=... ve FIREBASE_API_KEY=... ile derleyin.';
 
   @override
   String durationHoursMinutes(int hours, int minutes) {

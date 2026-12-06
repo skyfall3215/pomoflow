@@ -15,6 +15,7 @@ class TimerController extends StateNotifier<TimerState> {
     required AppDatabase database,
     required this._clock,
     required AppSettings Function() readSettings,
+    this.onDataMutated,
     this.minSavedSessionSeconds = 60,
     Uuid? uuid,
   })  : _db = database,
@@ -25,6 +26,7 @@ class TimerController extends StateNotifier<TimerState> {
   final AppDatabase _db;
   final Clock _clock;
   final AppSettings Function() _readSettings;
+  final void Function()? onDataMutated;
   final int minSavedSessionSeconds;
   final Uuid _uuid;
 
@@ -213,6 +215,7 @@ class TimerController extends StateNotifier<TimerState> {
         lastCompletedFocusSeconds: elapsed,
         lastSessionTooShort: false,
       );
+      onDataMutated?.call();
       _startTicker();
     } finally {
       _completing = false;
@@ -248,6 +251,7 @@ class TimerController extends StateNotifier<TimerState> {
       note: note,
       updatedAtMs: _clock.nowUtc().millisecondsSinceEpoch,
     );
+    onDataMutated?.call();
   }
 
   Future<void> endOrSkipBreak() async {
@@ -353,6 +357,7 @@ final timerControllerProvider =
     database: ref.watch(appDatabaseProvider),
     clock: ref.watch(clockProvider),
     readSettings: () => ref.read(settingsProvider),
+    onDataMutated: () => ref.read(syncControllerProvider.notifier).scheduleSync(),
   );
   ref.listen<AppSettings>(settingsProvider, (prev, next) {
     if (prev?.pomodoroPreset != next.pomodoroPreset) {

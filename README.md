@@ -23,5 +23,15 @@ flutter build apk --debug
 
 ## Yol Haritası
 - **Faz 1 (Tamamlandı):** Çekirdek MVP (Windows + Android, yerel Drift SQLite).
-- **Faz 2:** `XChaCha20-Poly1305` sıfır-bilgi E2EE + Firebase Spark REST senkronizasyon + QR/kurtarma kodu eşleştirme.
-- **Faz 3:** Windows sistem tepsisi + Android arka plan ön plan servisi/bildirimleri.
+- **Faz 2 (Tamamlandı):** `XChaCha20-Poly1305` sıfır-bilgi E2EE + Firebase Spark REST senkronizasyon + QR/Base32 kurtarma kodu eşleştirme (`firestore.rules` dahil).
+- **Faz 3 (Sırada):** Windows sistem tepsisi + Android arka plan ön plan servisi/bildirimleri.
+
+## Firebase Spark E2EE Senkronizasyonu Bağlama (Faz 2)
+1. Firebase Console'da ücretsiz Spark projesi oluşturun, **Anonymous Authentication** ve **Cloud Firestore**'u etkinleştirin.
+2. Kök dizindeki `firestore.rules` dosyasını Firestore Rules sekmesine yükleyin.
+3. Uygulamayı proje kimliğiniz ve Web API anahtarınızla derleyin/çalıştırın:
+```powershell
+flutter run -d windows `
+  --dart-define=FIREBASE_PROJECT_ID=PROJE_ID `
+  --dart-define=FIREBASE_API_KEY=WEB_API_KEY
+```

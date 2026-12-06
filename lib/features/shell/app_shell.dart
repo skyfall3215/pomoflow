@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/pomoflow_tokens.dart';
+import '../../../data/providers.dart';
 import '../../../l10n/app_localizations.dart';
 import '../settings/presentation/settings_screen.dart';
 import '../timer/presentation/focus_screen.dart';
@@ -16,6 +17,14 @@ class AppShell extends ConsumerStatefulWidget {
 
 class _AppShellState extends ConsumerState<AppShell> {
   int _selectedIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(syncControllerProvider.notifier).syncNow();
+    });
+  }
 
   static const _pages = <Widget>[
     FocusScreen(),

@@ -2,9 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../core/clock/clock.dart';
+import 'crypto/vault_crypto.dart';
+import 'crypto/vault_identity_store.dart';
 import 'db/app_database.dart';
 import 'settings/app_settings.dart';
 import 'settings/settings_repository.dart';
+import 'sync/firebase_auth_rest_client.dart';
+import 'sync/firebase_config.dart';
+import 'sync/firestore_rest_client.dart';
+import 'sync/sync_controller.dart';
+import 'sync/sync_engine.dart';
 
 final clockProvider = Provider<Clock>((ref) => const SystemClock());
 
@@ -65,4 +72,51 @@ final settingsProvider =
 
 final activeTagsProvider = StreamProvider<List<Tag>>((ref) {
   return ref.watch(appDatabaseProvider).watchActiveTags();
+});
+
+// --- Phase 2: E2EE & Firebase Spark REST Sync ---
+
+final firebaseConfigProvider = Provider<FirebaseConfig>((ref) {
+  return FirebaseConfig.fromEnvironment();
+});
+
+final secureKeyValueStoreProvider = Provider<SecureKeyValueStore>((ref) {
+  return FlutterSecureKeyValueStore();
+});
+
+final vaultIdentityStoreProvider = Provider<VaultIdentityStore>((ref) {
+  return VaultIdentityStore(ref.watch(secureKeyValueStoreProvider));
+});
+
+final vaultCryptoProvider = Provider<VaultCrypto>((ref) => VaultCrypto());
+
+final firebaseAuthRestClientProvider = Provider<FirebaseAuthRestClient>((ref) {
+  return FirebaseAuthRestClient(
+    config: ref.watch(firebaseConfigProvider),
+    identityStore: ref.watch(vaultIdentityStoreProvider),
+    clock: ref.watch(clockProvider),
+  );
+});
+
+final firestoreRestClientProvider = Provider<FirestoreRestClient>((ref) {
+  return FirestoreRestClient(
+    config: ref.watch(firebaseConfigProvider),
+  );
+});
+
+final syncEngineProvider = Provider<SyncEngine>((ref) {
+  return SyncEngine(
+    database: ref.watch(appDatabaseProvider),
+    crypto: ref.watch(vaultCryptoProvider),
+    identityStore: ref.watch(vaultIdentityStoreProvider),
+    config: ref.watch(firebaseConfigProvider),
+    authClient: ref.watch(firebaseAuthRestClientProvider),
+    firestoreClient: ref.watch(firestoreRestClientProvider),
+    cursorStore: PrefsSyncCursorStore(ref.watch(sharedPreferencesProvider)),
+  );
+});
+
+final syncControllerProvider =
+    StateNotifierProvider<SyncController, SyncUiState>((ref) {
+  return SyncController(ref.watch(syncEngineProvider));
 });
