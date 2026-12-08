@@ -39,7 +39,7 @@ class TimerController extends StateNotifier<TimerState> {
 
   static TimerState _initialState(AppSettings settings) {
     final planned = settings.defaultMode == FocusMode.pomodoro
-        ? settings.pomodoroPreset.focusMinutes * 60
+        ? settings.effectivePomodoroFocusMinutes * 60
         : 0;
     return TimerState(
       mode: settings.defaultMode,
@@ -55,7 +55,7 @@ class TimerController extends StateNotifier<TimerState> {
     if (!state.isIdle) return;
     final settings = _readSettings();
     final planned = mode == FocusMode.pomodoro
-        ? settings.pomodoroPreset.focusMinutes * 60
+        ? settings.effectivePomodoroFocusMinutes * 60
         : 0;
     state = state.copyWith(
       mode: mode,
@@ -66,10 +66,24 @@ class TimerController extends StateNotifier<TimerState> {
     );
   }
 
+  /// Sync idle display when Pomodoro preset or custom duration changes.
+  void refreshIdleDuration() {
+    if (!state.isIdle || state.mode != FocusMode.pomodoro) return;
+    final planned = _readSettings().effectivePomodoroFocusMinutes * 60;
+    state = state.copyWith(
+      plannedDurationSeconds: planned,
+      remainingSeconds: planned,
+    );
+  }
+
   /// Sync idle display when Pomodoro preset changes in settings.
   void refreshIdlePreset(PomodoroPreset preset) {
     if (!state.isIdle || state.mode != FocusMode.pomodoro) return;
-    final planned = preset.focusMinutes * 60;
+    final settings = _readSettings();
+    final planned = (preset == PomodoroPreset.custom
+            ? settings.customPomodoroFocusMinutes
+            : preset.focusMinutes) *
+        60;
     state = state.copyWith(
       plannedDurationSeconds: planned,
       remainingSeconds: planned,
@@ -85,7 +99,7 @@ class TimerController extends StateNotifier<TimerState> {
     final now = _clock.nowUtc();
     final settings = _readSettings();
     final planned = state.mode == FocusMode.pomodoro
-        ? settings.pomodoroPreset.focusMinutes * 60
+        ? settings.effectivePomodoroFocusMinutes * 60
         : 0;
 
     state = state.copyWith(
@@ -154,7 +168,7 @@ class TimerController extends StateNotifier<TimerState> {
             status: const Value('voided'),
             pomodoroPreset: Value(
               state.mode == FocusMode.pomodoro
-                  ? settings.pomodoroPreset.label
+                  ? settings.effectivePomodoroLabel
                   : null,
             ),
             updatedAt: now.millisecondsSinceEpoch,
@@ -175,13 +189,10 @@ class TimerController extends StateNotifier<TimerState> {
         );
       } else {
         nextCycles += 1;
-        final brk = BreakCalculator.pomodoroBreak(
-          preset: settings.pomodoroPreset,
-          completedCycles: nextCycles,
-          longBreakMinutes: settings.pomodoroLongBreakMinutes,
-        );
-        breakMinutes = brk.minutes;
-        isLong = brk.isLong;
+        isLong = nextCycles > 0 && nextCycles % 4 == 0;
+        breakMinutes = isLong
+            ? settings.pomodoroLongBreakMinutes.clamp(5, 60)
+            : settings.effectivePomodoroShortBreakMinutes;
       }
 
       final breakSeconds = breakMinutes * 60;
@@ -200,7 +211,7 @@ class TimerController extends StateNotifier<TimerState> {
           status: const Value('completed'),
           pomodoroPreset: Value(
             state.mode == FocusMode.pomodoro
-                ? settings.pomodoroPreset.label
+                ? settings.effectivePomodoroLabel
                 : null,
           ),
           updatedAt: now.millisecondsSinceEpoch,
@@ -323,7 +334,7 @@ class TimerController extends StateNotifier<TimerState> {
   void _resetToIdle({required bool tooShort}) {
     final settings = _readSettings();
     final planned = state.mode == FocusMode.pomodoro
-        ? settings.pomodoroPreset.focusMinutes * 60
+        ? settings.effectivePomodoroFocusMinutes * 60
         : 0;
     state = state.copyWith(
       phase: TimerPhase.idle,
@@ -365,12 +376,23 @@ final timerControllerProvider =
     clock: ref.watch(clockProvider),
     readSettings: () => ref.read(settingsProvider),
     onDataMutated: () => ref.read(syncControllerProvider.notifier).scheduleSync(),
-    onPomodoroCompleted: () => unawaited(bridge.notifyPomodoroCompleted()),
-    onBreakCompleted: () => unawaited(bridge.notifyBreakCompleted()),
+    onPomodoroCompleted: () {
+      unawaited(bridge.notifyPomodoroCompleted());
+      if (ref.read(settingsProvider).alarmSoundEnabled) {
+        unawaited(ref.read(alarmSoundServiceProvider).playChime());
+      }
+    },
+    onBreakCompleted: () {
+      unawaited(bridge.notifyBreakCompleted());
+      if (ref.read(settingsProvider).alarmSoundEnabled) {
+        unawaited(ref.read(alarmSoundServiceProvider).playChime());
+      }
+    },
   );
   ref.listen<AppSettings>(settingsProvider, (prev, next) {
-    if (prev?.pomodoroPreset != next.pomodoroPreset) {
-      controller.refreshIdlePreset(next.pomodoroPreset);
+    if (prev?.pomodoroPreset != next.pomodoroPreset ||
+        prev?.customPomodoroFocusMinutes != next.customPomodoroFocusMinutes) {
+      controller.refreshIdleDuration();
     }
   });
   return controller;

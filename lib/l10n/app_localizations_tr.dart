@@ -64,6 +64,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get actionSave => 'Kaydet';
 
   @override
+  String get actionDone => 'Tamam';
+
+  @override
   String get actionDelete => 'Sil';
 
   @override
@@ -80,6 +83,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tagAddHint => 'Yeni etiket adı...';
+
+  @override
+  String get tagManageAction => 'Yönet';
+
+  @override
+  String get tagManageTitle => 'Etiketleri yönet';
+
+  @override
+  String get tagEmptyHint =>
+      'Henüz etiket yok. Yukarıdan yeni bir etiket ekleyin.';
+
+  @override
+  String get tagRenameHint => 'Etiket adı...';
 
   @override
   String get tagDeleteConfirmTitle => 'Etiketi sil';
@@ -241,6 +257,96 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsThemeDark => 'Saf Kömür';
 
   @override
+  String get settingsThemeDraculaLight => 'Dracula Light';
+
+  @override
+  String get settingsThemeDracula => 'Dracula';
+
+  @override
+  String get settingsThemeCatppuccinMocha => 'Catppuccin Mocha';
+
+  @override
+  String get settingsThemeCatppuccinLatte => 'Catppuccin Latte';
+
+  @override
+  String get settingsThemeNordLight => 'Nord Light';
+
+  @override
+  String get settingsThemeNord => 'Nord';
+
+  @override
+  String get settingsThemeGruvboxLight => 'Gruvbox Light';
+
+  @override
+  String get settingsThemeGruvboxDark => 'Gruvbox Dark';
+
+  @override
+  String get settingsThemeTokyoNightLight => 'Tokyo Night Day';
+
+  @override
+  String get settingsThemeTokyoNight => 'Tokyo Night';
+
+  @override
+  String get settingsThemeFamilyDefault => 'Varsayılan';
+
+  @override
+  String get settingsThemeFamilyCatppuccin => 'Catppuccin';
+
+  @override
+  String get settingsThemeFamilyDracula => 'Dracula';
+
+  @override
+  String get settingsThemeFamilyNord => 'Nord';
+
+  @override
+  String get settingsThemeFamilyGruvbox => 'Gruvbox';
+
+  @override
+  String get settingsThemeFamilyTokyoNight => 'Tokyo Night';
+
+  @override
+  String settingsThemeSystemSummary(String family) {
+    return '$family · Sistem';
+  }
+
+  @override
+  String get settingsThemeModeLabel => 'Tema modu';
+
+  @override
+  String get settingsThemeTypeAuto => 'Otomatik';
+
+  @override
+  String get settingsThemeTypeLight => 'Açık';
+
+  @override
+  String get settingsThemeTypeDark => 'Koyu';
+
+  @override
+  String get settingsThemeChangeAction => 'Tema değiştir';
+
+  @override
+  String get settingsThemePickerTitle => 'Tema seç';
+
+  @override
+  String get settingsThemeModeLight => 'Açık';
+
+  @override
+  String get settingsThemeModeDark => 'Koyu';
+
+  @override
+  String get settingsAmoledModeLabel => 'AMOLED modu';
+
+  @override
+  String get settingsAmoledModeDesc =>
+      'Saf siyah arka plan ve yanma korumalı kayan saat.';
+
+  @override
+  String get amoledToggleTooltip => 'AMOLED modu';
+
+  @override
+  String get amoledExitAction => 'AMOLED modundan çık';
+
+  @override
   String get settingsSectionFlowtime => 'Flowtime';
 
   @override
@@ -263,12 +369,37 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsPomodoroPresetLabel => 'Süre önayarı';
 
   @override
+  String get settingsPomodoroCustom => 'Özel';
+
+  @override
+  String get settingsPomodoroFocusMinutesLabel => 'Odak süresi (dk)';
+
+  @override
+  String get settingsPomodoroShortBreakMinutesLabel => 'Kısa mola (dk)';
+
+  @override
+  String get pomodoroCustomDialogTitle => 'Pomodoro süresini ayarla';
+
+  @override
   String get settingsPomodoroLongBreakLabel => 'Uzun mola (4 döngüde bir)';
 
   @override
   String settingsMinutesUnit(int minutes) {
     return '$minutes dk';
   }
+
+  @override
+  String get settingsSectionSound => 'Ses';
+
+  @override
+  String get settingsAlarmSoundLabel => 'Alarm sesi';
+
+  @override
+  String get settingsAlarmSoundDesc =>
+      'Pomodoro veya mola bittiğinde yumuşak zil sesi çalar.';
+
+  @override
+  String get settingsAlarmSoundTestAction => 'Sesi test et';
 
   @override
   String get settingsSectionTags => 'Etiketler';
@@ -339,7 +470,93 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get syncFirebaseConfigHint =>
-      'Firebase Spark bağlantısı için --dart-define=FIREBASE_PROJECT_ID=... ve FIREBASE_API_KEY=... ile derleyin.';
+      'Senkronizasyonu etkinleştirmek için aşağıdan Firebase Project ID ve Web API Key girin (--dart-define ile de derlenebilir).';
+
+  @override
+  String get syncConfigureFirebaseAction => 'Firebase yapılandır';
+
+  @override
+  String get syncEditFirebaseAction => 'Firebase ayarları';
+
+  @override
+  String get syncFirebaseDialogTitle => 'Firebase Spark Yapılandırması';
+
+  @override
+  String get syncFirebaseProjectIdLabel => 'Project ID';
+
+  @override
+  String get syncFirebaseProjectIdHint => 'ör. pomoflow-12345';
+
+  @override
+  String get syncFirebaseApiKeyLabel => 'Web API Key';
+
+  @override
+  String get syncFirebaseApiKeyHint => 'ör. AIzaSy...';
+
+  @override
+  String get syncFirebaseDialogGuide =>
+      'Firebase Console\'da Anonymous Auth\'u açın, Cloud Firestore oluşturun ve depodaki firestore.rules kurallarını yayınlayın.';
+
+  @override
+  String get syncFirebaseFieldsRequired =>
+      'Project ID ve Web API Key boş bırakılamaz.';
+
+  @override
+  String get syncFirebaseSaveAndTest => 'Kaydet ve bağlan';
+
+  @override
+  String get syncFirebaseClearAction => 'Bağlantıyı kaldır';
+
+  @override
+  String get syncFirebaseSavedNotice =>
+      'Firebase yapılandırması kaydedildi; bağlantı test ediliyor.';
+
+  @override
+  String get syncFirebaseClearedNotice => 'Firebase yapılandırması kaldırıldı.';
+
+  @override
+  String get syncFirebaseEnvBadge =>
+      'Derleme yapılandırması (--dart-define) aktif';
+
+  @override
+  String get syncConnectedDevicesTitle => 'Bağlı cihazlar';
+
+  @override
+  String get syncThisDeviceBadge => 'Bu cihaz';
+
+  @override
+  String get syncConnectedDevicesEmpty =>
+      'Başka bir cihazı eşleştirdiğinizde burada rastgele adıyla görünecek.';
+
+  @override
+  String get syncDeviceRenameTitle => 'Cihaz adını düzenle';
+
+  @override
+  String get syncDeviceRenameHint => 'Cihaz adı...';
+
+  @override
+  String get syncDeviceRandomizeTooltip => 'Rastgele isim üret';
+
+  @override
+  String get syncDeviceRemoveConfirmTitle => 'Cihazı listeden kaldır';
+
+  @override
+  String get syncDeviceRemoveConfirmBody =>
+      'Bu cihaz bağlı cihazlar listesinden kaldırılacak. Tekrar eşitlenirse yeniden görünebilir.';
+
+  @override
+  String syncDeviceLastSeen(String time) {
+    return 'Son görülme: $time';
+  }
+
+  @override
+  String get syncDevicePlatformWindows => 'Windows';
+
+  @override
+  String get syncDevicePlatformAndroid => 'Android';
+
+  @override
+  String get syncDevicePlatformOther => 'Diğer';
 
   @override
   String get settingsSectionDesktop => 'Masaüstü';

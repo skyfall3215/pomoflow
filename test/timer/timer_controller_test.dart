@@ -132,4 +132,35 @@ void main() {
     expect(sessions.first.interruptionsInternal, 1);
     expect(sessions.first.interruptionsExternal, 1);
   });
+
+  test('Pomodoro custom durations update idle timer and break length',
+      () async {
+    settings = const AppSettings(
+      pomodoroPreset: PomodoroPreset.custom,
+      customPomodoroFocusMinutes: 42,
+      customPomodoroShortBreakMinutes: 9,
+      pomodoroLongBreakMinutes: 35,
+    );
+    controller.setMode(FocusMode.pomodoro);
+    expect(controller.state.remainingSeconds, 42 * 60);
+
+    settings = settings.copyWith(customPomodoroFocusMinutes: 33);
+    controller.refreshIdleDuration();
+    expect(controller.state.remainingSeconds, 33 * 60);
+
+    controller.startFocus();
+    clock.advance(const Duration(minutes: 33));
+    await controller.tick();
+
+    expect(controller.state.isBreaking, isTrue);
+    expect(controller.state.isLongBreak, isFalse);
+    expect(controller.state.plannedDurationSeconds, 9 * 60);
+
+    final sessions = await db.getSessionsInRange(
+      startUtcMs: DateTime.utc(2026, 12, 6).millisecondsSinceEpoch,
+      endExclusiveUtcMs: DateTime.utc(2026, 12, 7).millisecondsSinceEpoch,
+    );
+    expect(sessions.length, 1);
+    expect(sessions.first.pomodoroPreset, '33/9');
+  });
 }

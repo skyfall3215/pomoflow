@@ -8,6 +8,7 @@ import '../db/app_database.dart';
 import 'firebase_auth_rest_client.dart';
 import 'firebase_config.dart';
 import 'firestore_rest_client.dart';
+import 'synced_device.dart';
 
 abstract class SyncCursorStore {
   int getLastPullAtMs();
@@ -49,7 +50,7 @@ class SyncResult {
 }
 
 /// Offline-first zero-knowledge E2EE sync orchestrator:
-/// 1. Encrypts dirty local Drift rows (tags, sessions, weekly_reviews) and pushes to Firestore.
+/// 1. Encrypts dirty local Drift rows (tags, sessions, weekly_reviews) and device records, and pushes to Firestore.
 /// 2. Pulls remote envelopes with `updatedAt > lastPullAtMs`, decrypts, and merges via LWW.
 /// 3. Preserves tombstones (`deleted: true`).
 class SyncEngine {
@@ -61,9 +62,11 @@ class SyncEngine {
     required FirebaseAuthRestClient authClient,
     required FirestoreRestClient firestoreClient,
     required this._cursorStore,
+    DeviceRegistryController? deviceRegistry,
   })  : _db = database,
         _auth = authClient,
-        _firestore = firestoreClient;
+        _firestore = firestoreClient,
+        _devices = deviceRegistry;
 
   final AppDatabase _db;
   final VaultCrypto _crypto;
@@ -72,6 +75,7 @@ class SyncEngine {
   final FirebaseAuthRestClient _auth;
   final FirestoreRestClient _firestore;
   final SyncCursorStore _cursorStore;
+  final DeviceRegistryController? _devices;
 
   bool get isConfigured => _config.isConfigured;
 
@@ -86,6 +90,7 @@ class SyncEngine {
   Future<void> pairWith(VaultIdentity remoteIdentity) async {
     await _identityStore.saveIdentity(remoteIdentity);
     await _db.markAllSyncDirty();
+    await _devices?.markAllDevicesDirty();
     await _cursorStore.setLastPullAtMs(0);
   }
 
@@ -96,6 +101,10 @@ class SyncEngine {
 
     final identity = await _identityStore.getOrCreateIdentity();
     final idToken = await _auth.getValidIdToken();
+
+    if (_devices != null) {
+      await _devices.touchLocalDevice();
+    }
 
     final pushed = await _pushDirty(identity: identity, idToken: idToken);
     final pulled = await _pullRemote(identity: identity, idToken: idToken);
@@ -209,6 +218,37 @@ class SyncEngine {
       count++;
     }
 
+    // 4. Synced devices
+    final dirtyDevices =
+        _devices?.getDirtyDevices() ?? const <SyncedDevice>[];
+    for (final d in dirtyDevices) {
+      final entryId = 'device_${d.id}';
+      final env = await _crypto.encrypt(
+        identity: identity,
+        entryId: entryId,
+        updatedAtMs: d.updatedAtMs,
+        deleted: d.deleted,
+        payload: {
+          'type': 'device',
+          'data': {
+            'id': d.id,
+            'name': d.name,
+            'platform': d.platform,
+            'lastSeenAtMs': d.lastSeenAtMs,
+            'updatedAtMs': d.updatedAtMs,
+            'deleted': d.deleted,
+          },
+        },
+      );
+      await _firestore.upsertEntry(
+        idToken: idToken,
+        vaultId: identity.vaultId,
+        envelope: env,
+      );
+      await _devices!.clearDeviceDirty(d.id, d.updatedAtMs);
+      count++;
+    }
+
     return count;
   }
 
@@ -304,6 +344,21 @@ class SyncEngine {
             updatedAt: (data['updatedAt'] as num?)?.toInt() ?? env.updatedAtMs,
             deleted: Value(data['deleted'] as bool? ?? env.deleted),
             syncDirty: const Value(false),
+          ),
+        );
+      case 'device':
+        if (_devices == null) return false;
+        return _devices.mergeRemoteDevice(
+          SyncedDevice(
+            id: data['id'] as String,
+            name: data['name'] as String,
+            platform: SyncedDevice.normalizePlatform(data['platform'] as String?),
+            lastSeenAtMs:
+                (data['lastSeenAtMs'] as num?)?.toInt() ?? env.updatedAtMs,
+            updatedAtMs:
+                (data['updatedAtMs'] as num?)?.toInt() ?? env.updatedAtMs,
+            deleted: data['deleted'] as bool? ?? env.deleted,
+            syncDirty: false,
           ),
         );
       default:

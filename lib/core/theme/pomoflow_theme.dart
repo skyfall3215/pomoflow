@@ -11,11 +11,11 @@ class PomoflowTheme {
     final colorScheme = ColorScheme(
       brightness: brightness,
       primary: tokens.focus,
-      onPrimary: Colors.white,
+      onPrimary: tokens.onColor(tokens.focus),
       secondary: tokens.breakAccent,
-      onSecondary: Colors.white,
+      onSecondary: tokens.onColor(tokens.breakAccent),
       error: tokens.danger,
-      onError: Colors.white,
+      onError: tokens.onColor(tokens.danger),
       surface: tokens.surface,
       onSurface: tokens.text,
       outline: tokens.border,
@@ -116,6 +116,8 @@ class PomoflowTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
+          backgroundColor: tokens.focus,
+          foregroundColor: tokens.onColor(tokens.focus),
           elevation: 0,
           shadowColor: Colors.transparent,
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),

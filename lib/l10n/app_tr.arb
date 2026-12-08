@@ -21,6 +21,7 @@
   "actionStartNext": "Yeni seans",
   "actionCancel": "Vazgeç",
   "actionSave": "Kaydet",
+  "actionDone": "Tamam",
   "actionDelete": "Sil",
   "actionEdit": "Düzenle",
   "actionAdd": "Ekle",
@@ -28,6 +29,10 @@
   "tagNone": "Etiketsiz",
   "tagSelectLabel": "Etiket",
   "tagAddHint": "Yeni etiket adı...",
+  "tagManageAction": "Yönet",
+  "tagManageTitle": "Etiketleri yönet",
+  "tagEmptyHint": "Henüz etiket yok. Yukarıdan yeni bir etiket ekleyin.",
+  "tagRenameHint": "Etiket adı...",
   "tagDeleteConfirmTitle": "Etiketi sil",
   "tagDeleteConfirmBody": "Bu etiket kaldırılacak; geçmiş seanslarınız korunacaktır.",
 
@@ -115,6 +120,40 @@
   "settingsThemeSystem": "Sistem",
   "settingsThemeLight": "Sıcak Kâğıt",
   "settingsThemeDark": "Saf Kömür",
+  "settingsThemeDraculaLight": "Dracula Light",
+  "settingsThemeDracula": "Dracula",
+  "settingsThemeCatppuccinMocha": "Catppuccin Mocha",
+  "settingsThemeCatppuccinLatte": "Catppuccin Latte",
+  "settingsThemeNordLight": "Nord Light",
+  "settingsThemeNord": "Nord",
+  "settingsThemeGruvboxLight": "Gruvbox Light",
+  "settingsThemeGruvboxDark": "Gruvbox Dark",
+  "settingsThemeTokyoNightLight": "Tokyo Night Day",
+  "settingsThemeTokyoNight": "Tokyo Night",
+  "settingsThemeFamilyDefault": "Varsayılan",
+  "settingsThemeFamilyCatppuccin": "Catppuccin",
+  "settingsThemeFamilyDracula": "Dracula",
+  "settingsThemeFamilyNord": "Nord",
+  "settingsThemeFamilyGruvbox": "Gruvbox",
+  "settingsThemeFamilyTokyoNight": "Tokyo Night",
+  "settingsThemeSystemSummary": "{family} · Sistem",
+  "@settingsThemeSystemSummary": {
+    "placeholders": {
+      "family": { "type": "String" }
+    }
+  },
+  "settingsThemeModeLabel": "Tema modu",
+  "settingsThemeTypeAuto": "Otomatik",
+  "settingsThemeTypeLight": "Açık",
+  "settingsThemeTypeDark": "Koyu",
+  "settingsThemeChangeAction": "Tema değiştir",
+  "settingsThemePickerTitle": "Tema seç",
+  "settingsThemeModeLight": "Açık",
+  "settingsThemeModeDark": "Koyu",
+  "settingsAmoledModeLabel": "AMOLED modu",
+  "settingsAmoledModeDesc": "Saf siyah arka plan ve yanma korumalı kayan saat.",
+  "amoledToggleTooltip": "AMOLED modu",
+  "amoledExitAction": "AMOLED modundan çık",
 
   "settingsSectionFlowtime": "Flowtime",
   "settingsBreakFormulaLabel": "Mola hesabı",
@@ -124,6 +163,10 @@
 
   "settingsSectionPomodoro": "Pomodoro",
   "settingsPomodoroPresetLabel": "Süre önayarı",
+  "settingsPomodoroCustom": "Özel",
+  "settingsPomodoroFocusMinutesLabel": "Odak süresi (dk)",
+  "settingsPomodoroShortBreakMinutesLabel": "Kısa mola (dk)",
+  "pomodoroCustomDialogTitle": "Pomodoro süresini ayarla",
   "settingsPomodoroLongBreakLabel": "Uzun mola (4 döngüde bir)",
   "settingsMinutesUnit": "{minutes} dk",
   "@settingsMinutesUnit": {
@@ -131,6 +174,11 @@
       "minutes": { "type": "int" }
     }
   },
+
+  "settingsSectionSound": "Ses",
+  "settingsAlarmSoundLabel": "Alarm sesi",
+  "settingsAlarmSoundDesc": "Pomodoro veya mola bittiğinde yumuşak zil sesi çalar.",
+  "settingsAlarmSoundTestAction": "Sesi test et",
 
   "settingsSectionTags": "Etiketler",
   "settingsSectionSync": "Senkronizasyon (E2EE)",
@@ -162,7 +210,40 @@
   "syncPairConfirmAction": "Bağla ve eşitle",
   "syncInvalidCode": "Geçersiz kurtarma kodu veya QR verisi.",
   "syncPairedSuccess": "Cihaz eşleştirildi; veriler birleştiriliyor.",
-  "syncFirebaseConfigHint": "Firebase Spark bağlantısı için --dart-define=FIREBASE_PROJECT_ID=... ve FIREBASE_API_KEY=... ile derleyin.",
+  "syncFirebaseConfigHint": "Senkronizasyonu etkinleştirmek için aşağıdan Firebase Project ID ve Web API Key girin (--dart-define ile de derlenebilir).",
+  "syncConfigureFirebaseAction": "Firebase yapılandır",
+  "syncEditFirebaseAction": "Firebase ayarları",
+  "syncFirebaseDialogTitle": "Firebase Spark Yapılandırması",
+  "syncFirebaseProjectIdLabel": "Project ID",
+  "syncFirebaseProjectIdHint": "ör. pomoflow-12345",
+  "syncFirebaseApiKeyLabel": "Web API Key",
+  "syncFirebaseApiKeyHint": "ör. AIzaSy...",
+  "syncFirebaseDialogGuide": "Firebase Console'da Anonymous Auth'u açın, Cloud Firestore oluşturun ve depodaki firestore.rules kurallarını yayınlayın.",
+  "syncFirebaseFieldsRequired": "Project ID ve Web API Key boş bırakılamaz.",
+  "syncFirebaseSaveAndTest": "Kaydet ve bağlan",
+  "syncFirebaseClearAction": "Bağlantıyı kaldır",
+  "syncFirebaseSavedNotice": "Firebase yapılandırması kaydedildi; bağlantı test ediliyor.",
+  "syncFirebaseClearedNotice": "Firebase yapılandırması kaldırıldı.",
+  "syncFirebaseEnvBadge": "Derleme yapılandırması (--dart-define) aktif",
+  "syncConnectedDevicesTitle": "Bağlı cihazlar",
+  "syncThisDeviceBadge": "Bu cihaz",
+  "syncConnectedDevicesEmpty": "Başka bir cihazı eşleştirdiğinizde burada rastgele adıyla görünecek.",
+  "syncDeviceRenameTitle": "Cihaz adını düzenle",
+  "syncDeviceRenameHint": "Cihaz adı...",
+  "syncDeviceRandomizeTooltip": "Rastgele isim üret",
+  "syncDeviceRemoveConfirmTitle": "Cihazı listeden kaldır",
+  "syncDeviceRemoveConfirmBody": "Bu cihaz bağlı cihazlar listesinden kaldırılacak. Tekrar eşitlenirse yeniden görünebilir.",
+  "syncDeviceLastSeen": "Son görülme: {time}",
+  "@syncDeviceLastSeen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDevicePlatformWindows": "Windows",
+  "syncDevicePlatformAndroid": "Android",
+  "syncDevicePlatformOther": "Diğer",
 
   "settingsSectionDesktop": "Masaüstü",
   "settingsCloseToTrayLabel": "Kapatınca sistem tepsisine küçült",

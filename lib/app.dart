@@ -14,6 +14,11 @@ class PomoflowApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
+    final (lightTokens, darkTokens) = PomoflowTokens.resolveFamily(
+      settings.themeFamily,
+    );
+    final lightTheme = PomoflowTheme.build(lightTokens, Brightness.light);
+    final darkTheme = PomoflowTheme.build(darkTokens, Brightness.dark);
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -27,8 +32,8 @@ class PomoflowApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       themeMode: settings.themeMode,
-      theme: PomoflowTheme.build(PomoflowTokens.light, Brightness.light),
-      darkTheme: PomoflowTheme.build(PomoflowTokens.dark, Brightness.dark),
+      theme: lightTheme,
+      darkTheme: darkTheme,
       home: const AppShell(),
     );
   }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/pomoflow_tokens.dart';
@@ -61,7 +62,9 @@ class _AppShellState extends ConsumerState<AppShell> {
 
     final tokens = context.tokens;
     final l10n = AppLocalizations.of(context);
+    final settings = ref.watch(settingsProvider);
     final isWide = MediaQuery.sizeOf(context).width >= 680;
+    final isAmoledFocus = settings.amoledMode && _selectedIndex == 0;
 
     final labels = [l10n.navFocus, l10n.navWeekly, l10n.navSettings];
     const icons = [
@@ -70,144 +73,184 @@ class _AppShellState extends ConsumerState<AppShell> {
       Icons.tune_outlined,
     ];
 
+    final Widget scaffold;
     if (isWide) {
-      return Scaffold(
+      scaffold = Scaffold(
+        backgroundColor: isAmoledFocus ? Colors.black : null,
         body: Column(
           children: [
-            Container(
-              height: 56,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              decoration: BoxDecoration(
-                color: tokens.bg,
-                border: Border(
-                  bottom: BorderSide(color: tokens.border, width: 1),
+            if (!isAmoledFocus)
+              Container(
+                decoration: BoxDecoration(
+                  color: tokens.bg,
+                  border: Border(
+                    bottom: BorderSide(color: tokens.border, width: 1),
+                  ),
                 ),
-              ),
-              child: Row(
-                children: [
-                  Text(
-                    l10n.appTitle,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: -0.3,
-                      color: tokens.text,
+                child: SafeArea(
+                  bottom: false,
+                  child: Container(
+                    height: 56,
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Row(
+                      children: [
+                        Text(
+                          l10n.appTitle,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: -0.3,
+                            color: tokens.text,
+                          ),
+                        ),
+                        const Spacer(),
+                        Container(
+                          padding: const EdgeInsets.all(3),
+                          decoration: BoxDecoration(
+                            color: tokens.surface2,
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: tokens.border, width: 1),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: List.generate(3, (i) {
+                              final selected = _selectedIndex == i;
+                              return InkWell(
+                                key: Key('nav_tab_$i'),
+                                onTap: () =>
+                                    setState(() => _selectedIndex = i),
+                                borderRadius: BorderRadius.circular(6),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 6,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: selected
+                                        ? tokens.surface
+                                        : Colors.transparent,
+                                    borderRadius: BorderRadius.circular(6),
+                                    border: selected
+                                        ? Border.all(
+                                            color: tokens.border,
+                                            width: 1,
+                                          )
+                                        : Border.all(
+                                            color: Colors.transparent,
+                                            width: 1,
+                                          ),
+                                  ),
+                                  child: Text(
+                                    labels[i],
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: selected
+                                          ? FontWeight.w600
+                                          : FontWeight.w400,
+                                      color:
+                                          selected ? tokens.text : tokens.muted,
+                                    ),
+                                  ),
+                                ),
+                              );
+                            }),
+                          ),
+                        ),
+                        const Spacer(),
+                        const SizedBox(width: 72),
+                      ],
                     ),
                   ),
-                  const Spacer(),
-                  Container(
-                    padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      color: tokens.surface2,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: tokens.border, width: 1),
-                    ),
+                ),
+              ),
+            Expanded(
+              child: SafeArea(
+                top: false,
+                bottom: !isAmoledFocus,
+                left: !isAmoledFocus,
+                right: !isAmoledFocus,
+                child: IndexedStack(
+                  index: _selectedIndex,
+                  children: _pages,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    } else {
+      scaffold = Scaffold(
+        backgroundColor: isAmoledFocus ? Colors.black : null,
+        body: SafeArea(
+          top: !isAmoledFocus,
+          bottom: !isAmoledFocus,
+          left: !isAmoledFocus,
+          right: !isAmoledFocus,
+          child: IndexedStack(
+            index: _selectedIndex,
+            children: _pages,
+          ),
+        ),
+        bottomNavigationBar: isAmoledFocus
+            ? null
+            : Container(
+                decoration: BoxDecoration(
+                  color: tokens.surface,
+                  border:
+                      Border(top: BorderSide(color: tokens.border, width: 1)),
+                ),
+                child: SafeArea(
+                  top: false,
+                  child: SizedBox(
+                    height: 60,
                     child: Row(
-                      mainAxisSize: MainAxisSize.min,
                       children: List.generate(3, (i) {
                         final selected = _selectedIndex == i;
-                        return InkWell(
-                          key: Key('nav_tab_$i'),
-                          onTap: () => setState(() => _selectedIndex = i),
-                          borderRadius: BorderRadius.circular(6),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 6,
-                            ),
-                            decoration: BoxDecoration(
-                              color: selected
-                                  ? tokens.surface
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(6),
-                              border: selected
-                                  ? Border.all(color: tokens.border, width: 1)
-                                  : Border.all(
-                                      color: Colors.transparent,
-                                      width: 1,
-                                    ),
-                            ),
-                            child: Text(
-                              labels[i],
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: selected
-                                    ? FontWeight.w600
-                                    : FontWeight.w400,
-                                color: selected ? tokens.text : tokens.muted,
-                              ),
+                        return Expanded(
+                          child: InkWell(
+                            key: Key('nav_tab_$i'),
+                            onTap: () => setState(() => _selectedIndex = i),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  icons[i],
+                                  size: 20,
+                                  color: selected ? tokens.focus : tokens.muted,
+                                ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  labels[i],
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: selected
+                                        ? FontWeight.w600
+                                        : FontWeight.w400,
+                                    color:
+                                        selected ? tokens.text : tokens.muted,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         );
                       }),
                     ),
                   ),
-                  const Spacer(),
-                  const SizedBox(width: 72),
-                ],
+                ),
               ),
-            ),
-            Expanded(
-              child: IndexedStack(
-                index: _selectedIndex,
-                children: _pages,
-              ),
-            ),
-          ],
-        ),
       );
     }
 
-    return Scaffold(
-      body: SafeArea(
-        child: IndexedStack(
-          index: _selectedIndex,
-          children: _pages,
+    if (isAmoledFocus) {
+      return AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light.copyWith(
+          statusBarColor: Colors.black,
+          systemNavigationBarColor: Colors.black,
         ),
-      ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: tokens.surface,
-          border: Border(top: BorderSide(color: tokens.border, width: 1)),
-        ),
-        child: SafeArea(
-          top: false,
-          child: SizedBox(
-            height: 60,
-            child: Row(
-              children: List.generate(3, (i) {
-                final selected = _selectedIndex == i;
-                return Expanded(
-                  child: InkWell(
-                    key: Key('nav_tab_$i'),
-                    onTap: () => setState(() => _selectedIndex = i),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          icons[i],
-                          size: 20,
-                          color: selected ? tokens.focus : tokens.muted,
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          labels[i],
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight:
-                                selected ? FontWeight.w600 : FontWeight.w400,
-                            color: selected ? tokens.text : tokens.muted,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }),
-            ),
-          ),
-        ),
-      ),
-    );
+        child: scaffold,
+      );
+    }
+    return scaffold;
   }
 }

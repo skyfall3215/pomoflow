@@ -15,6 +15,7 @@ import '../../../core/utils/duration_format.dart';
 import '../../../core/utils/week_range.dart';
 import '../../../data/db/app_database.dart';
 import '../../../data/providers.dart';
+import '../../../data/sync/sync_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/weekly_exporter.dart';
 import '../domain/weekly_summary.dart';
@@ -211,7 +212,10 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
             child: Text(l10n.actionCancel),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: tokens.danger),
+            style: FilledButton.styleFrom(
+              backgroundColor: tokens.danger,
+              foregroundColor: tokens.onColor(tokens.danger),
+            ),
             onPressed: () => Navigator.of(ctx).pop(true),
             child: Text(l10n.actionDelete),
           ),
@@ -224,6 +228,49 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
             session.id,
             ref.read(clockProvider).nowUtc().millisecondsSinceEpoch,
           );
+    }
+  }
+
+  void _showSnackBar(String message) {
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    if (messenger == null) return;
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _triggerSync() async {
+    final l10n = AppLocalizations.of(context);
+    final beforeState = ref.read(syncControllerProvider);
+    if (beforeState.status == SyncStatus.syncing) return;
+
+    final config = ref.read(firebaseConfigProvider);
+    if (!config.isConfigured &&
+        beforeState.status == SyncStatus.notConfigured) {
+      _showSnackBar(l10n.syncStatusNotConfigured);
+      return;
+    }
+
+    await ref.read(syncControllerProvider.notifier).syncNow();
+    if (!mounted) return;
+
+    final afterState = ref.read(syncControllerProvider);
+    switch (afterState.status) {
+      case SyncStatus.notConfigured:
+        _showSnackBar(l10n.syncStatusNotConfigured);
+      case SyncStatus.error:
+        _showSnackBar(l10n.syncStatusError(afterState.errorMessage ?? ''));
+      case SyncStatus.idle:
+        final timeMs = afterState.lastSyncAtMs > 0
+            ? afterState.lastSyncAtMs
+            : ref.read(clockProvider).nowUtc().millisecondsSinceEpoch;
+        final formattedTime = DateFormat('HH:mm').format(
+          DateTime.fromMillisecondsSinceEpoch(timeMs, isUtc: true).toLocal(),
+        );
+        _showSnackBar(l10n.syncStatusSuccess(formattedTime));
+      case SyncStatus.syncing:
+        break;
     }
   }
 
@@ -242,6 +289,11 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
     final db = ref.watch(appDatabaseProvider);
     final tags = ref.watch(activeTagsProvider).valueOrNull ?? const <Tag>[];
     final tagNamesById = {for (final t in tags) t.id: t.name};
+    final syncState = ref.watch(syncControllerProvider);
+    final firebaseConfig = ref.watch(firebaseConfigProvider);
+    final isSyncing = syncState.status == SyncStatus.syncing;
+    final isSyncConfigured = firebaseConfig.isConfigured ||
+        syncState.status != SyncStatus.notConfigured;
 
     final currentWeek = WeekRange.containing(ref.read(clockProvider).nowLocal());
     final isCurrentWeek = _selectedWeek == currentWeek;
@@ -289,70 +341,101 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
               alignment: Alignment.topCenter,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 880),
-                child: ListView(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 24,
-                  ),
-                  children: [
-                    // Week selector + Export button
-                    Row(
-                      children: [
-                        IconButton(
-                          tooltip: l10n.weeklyPreviousWeek,
-                          onPressed: () =>
-                              _changeWeek(_selectedWeek.previous()),
-                          icon: const Icon(Icons.chevron_left, size: 20),
-                        ),
-                        Expanded(
-                          child: Center(
-                            child: Text(
-                              rangeLabel,
-                              style: Theme.of(context).textTheme.titleMedium,
+                child: RefreshIndicator(
+                  key: const Key('weekly_refresh_indicator'),
+                  color: tokens.focus,
+                  backgroundColor: tokens.surface,
+                  onRefresh: _triggerSync,
+                  child: ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 24,
+                    ),
+                    children: [
+                      // Week selector + Sync + Export buttons
+                      Row(
+                        children: [
+                          IconButton(
+                            tooltip: l10n.weeklyPreviousWeek,
+                            onPressed: () =>
+                                _changeWeek(_selectedWeek.previous()),
+                            icon: const Icon(Icons.chevron_left, size: 20),
+                          ),
+                          Expanded(
+                            child: Center(
+                              child: Text(
+                                rangeLabel,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
                             ),
                           ),
-                        ),
-                        IconButton(
-                          tooltip: l10n.weeklyNextWeek,
-                          onPressed: isCurrentWeek
-                              ? null
-                              : () => _changeWeek(_selectedWeek.next()),
-                          icon: const Icon(Icons.chevron_right, size: 20),
-                        ),
-                        if (!isCurrentWeek) ...[
-                          const SizedBox(width: 4),
-                          OutlinedButton(
-                            onPressed: () => _changeWeek(currentWeek),
-                            child: Text(l10n.weeklyThisWeek),
+                          IconButton(
+                            tooltip: l10n.weeklyNextWeek,
+                            onPressed: isCurrentWeek
+                                ? null
+                                : () => _changeWeek(_selectedWeek.next()),
+                            icon: const Icon(Icons.chevron_right, size: 20),
                           ),
-                        ],
-                        const SizedBox(width: 4),
-                        PopupMenuButton<String>(
-                          tooltip: l10n.weeklyExportTooltip,
-                          icon: Icon(
-                            Icons.download_outlined,
-                            size: 20,
-                            color: tokens.text,
-                          ),
-                          onSelected: (value) => _export(
-                            asMarkdown: value == 'md',
-                            summary: summary,
-                            tagNamesById: tagNamesById,
-                            reflection: _reflectionController.text,
-                          ),
-                          itemBuilder: (ctx) => [
-                            PopupMenuItem(
-                              value: 'md',
-                              child: Text(l10n.weeklyExportMarkdown),
-                            ),
-                            PopupMenuItem(
-                              value: 'csv',
-                              child: Text(l10n.weeklyExportCsv),
+                          if (!isCurrentWeek) ...[
+                            const SizedBox(width: 4),
+                            OutlinedButton(
+                              onPressed: () => _changeWeek(currentWeek),
+                              child: Text(l10n.weeklyThisWeek),
                             ),
                           ],
-                        ),
-                      ],
-                    ),
+                          const SizedBox(width: 4),
+                          IconButton(
+                            key: const Key('weekly_sync_button'),
+                            tooltip: isSyncing
+                                ? l10n.syncStatusSyncing
+                                : l10n.syncNowAction,
+                            onPressed: isSyncing ? null : _triggerSync,
+                            icon: isSyncing
+                                ? SizedBox(
+                                    width: 18,
+                                    height: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: tokens.focus,
+                                    ),
+                                  )
+                                : Icon(
+                                    Icons.sync,
+                                    size: 20,
+                                    color: syncState.status == SyncStatus.error
+                                        ? tokens.danger
+                                        : isSyncConfigured
+                                            ? tokens.text
+                                            : tokens.muted,
+                                  ),
+                          ),
+                          PopupMenuButton<String>(
+                            tooltip: l10n.weeklyExportTooltip,
+                            icon: Icon(
+                              Icons.download_outlined,
+                              size: 20,
+                              color: tokens.text,
+                            ),
+                            onSelected: (value) => _export(
+                              asMarkdown: value == 'md',
+                              summary: summary,
+                              tagNamesById: tagNamesById,
+                              reflection: _reflectionController.text,
+                            ),
+                            itemBuilder: (ctx) => [
+                              PopupMenuItem(
+                                value: 'md',
+                                child: Text(l10n.weeklyExportMarkdown),
+                              ),
+                              PopupMenuItem(
+                                value: 'csv',
+                                child: Text(l10n.weeklyExportCsv),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
 
                     const SizedBox(height: 16),
 
@@ -467,6 +550,7 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
                     ),
                     const SizedBox(height: 32),
                   ],
+                  ),
                 ),
               ),
             );

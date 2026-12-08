@@ -202,6 +202,12 @@ abstract class AppLocalizations {
   /// **'Kaydet'**
   String get actionSave;
 
+  /// No description provided for @actionDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamam'**
+  String get actionDone;
+
   /// No description provided for @actionDelete.
   ///
   /// In tr, this message translates to:
@@ -237,6 +243,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yeni etiket adı...'**
   String get tagAddHint;
+
+  /// No description provided for @tagManageAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yönet'**
+  String get tagManageAction;
+
+  /// No description provided for @tagManageTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etiketleri yönet'**
+  String get tagManageTitle;
+
+  /// No description provided for @tagEmptyHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz etiket yok. Yukarıdan yeni bir etiket ekleyin.'**
+  String get tagEmptyHint;
+
+  /// No description provided for @tagRenameHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etiket adı...'**
+  String get tagRenameHint;
 
   /// No description provided for @tagDeleteConfirmTitle.
   ///
@@ -520,6 +550,180 @@ abstract class AppLocalizations {
   /// **'Saf Kömür'**
   String get settingsThemeDark;
 
+  /// No description provided for @settingsThemeDraculaLight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dracula Light'**
+  String get settingsThemeDraculaLight;
+
+  /// No description provided for @settingsThemeDracula.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dracula'**
+  String get settingsThemeDracula;
+
+  /// No description provided for @settingsThemeCatppuccinMocha.
+  ///
+  /// In tr, this message translates to:
+  /// **'Catppuccin Mocha'**
+  String get settingsThemeCatppuccinMocha;
+
+  /// No description provided for @settingsThemeCatppuccinLatte.
+  ///
+  /// In tr, this message translates to:
+  /// **'Catppuccin Latte'**
+  String get settingsThemeCatppuccinLatte;
+
+  /// No description provided for @settingsThemeNordLight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nord Light'**
+  String get settingsThemeNordLight;
+
+  /// No description provided for @settingsThemeNord.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nord'**
+  String get settingsThemeNord;
+
+  /// No description provided for @settingsThemeGruvboxLight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gruvbox Light'**
+  String get settingsThemeGruvboxLight;
+
+  /// No description provided for @settingsThemeGruvboxDark.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gruvbox Dark'**
+  String get settingsThemeGruvboxDark;
+
+  /// No description provided for @settingsThemeTokyoNightLight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tokyo Night Day'**
+  String get settingsThemeTokyoNightLight;
+
+  /// No description provided for @settingsThemeTokyoNight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tokyo Night'**
+  String get settingsThemeTokyoNight;
+
+  /// No description provided for @settingsThemeFamilyDefault.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayılan'**
+  String get settingsThemeFamilyDefault;
+
+  /// No description provided for @settingsThemeFamilyCatppuccin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Catppuccin'**
+  String get settingsThemeFamilyCatppuccin;
+
+  /// No description provided for @settingsThemeFamilyDracula.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dracula'**
+  String get settingsThemeFamilyDracula;
+
+  /// No description provided for @settingsThemeFamilyNord.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nord'**
+  String get settingsThemeFamilyNord;
+
+  /// No description provided for @settingsThemeFamilyGruvbox.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gruvbox'**
+  String get settingsThemeFamilyGruvbox;
+
+  /// No description provided for @settingsThemeFamilyTokyoNight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tokyo Night'**
+  String get settingsThemeFamilyTokyoNight;
+
+  /// No description provided for @settingsThemeSystemSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'{family} · Sistem'**
+  String settingsThemeSystemSummary(String family);
+
+  /// No description provided for @settingsThemeModeLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema modu'**
+  String get settingsThemeModeLabel;
+
+  /// No description provided for @settingsThemeTypeAuto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otomatik'**
+  String get settingsThemeTypeAuto;
+
+  /// No description provided for @settingsThemeTypeLight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get settingsThemeTypeLight;
+
+  /// No description provided for @settingsThemeTypeDark.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koyu'**
+  String get settingsThemeTypeDark;
+
+  /// No description provided for @settingsThemeChangeAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema değiştir'**
+  String get settingsThemeChangeAction;
+
+  /// No description provided for @settingsThemePickerTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema seç'**
+  String get settingsThemePickerTitle;
+
+  /// No description provided for @settingsThemeModeLight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get settingsThemeModeLight;
+
+  /// No description provided for @settingsThemeModeDark.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koyu'**
+  String get settingsThemeModeDark;
+
+  /// No description provided for @settingsAmoledModeLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'AMOLED modu'**
+  String get settingsAmoledModeLabel;
+
+  /// No description provided for @settingsAmoledModeDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saf siyah arka plan ve yanma korumalı kayan saat.'**
+  String get settingsAmoledModeDesc;
+
+  /// No description provided for @amoledToggleTooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'AMOLED modu'**
+  String get amoledToggleTooltip;
+
+  /// No description provided for @amoledExitAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'AMOLED modundan çık'**
+  String get amoledExitAction;
+
   /// No description provided for @settingsSectionFlowtime.
   ///
   /// In tr, this message translates to:
@@ -562,6 +766,30 @@ abstract class AppLocalizations {
   /// **'Süre önayarı'**
   String get settingsPomodoroPresetLabel;
 
+  /// No description provided for @settingsPomodoroCustom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel'**
+  String get settingsPomodoroCustom;
+
+  /// No description provided for @settingsPomodoroFocusMinutesLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odak süresi (dk)'**
+  String get settingsPomodoroFocusMinutesLabel;
+
+  /// No description provided for @settingsPomodoroShortBreakMinutesLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa mola (dk)'**
+  String get settingsPomodoroShortBreakMinutesLabel;
+
+  /// No description provided for @pomodoroCustomDialogTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pomodoro süresini ayarla'**
+  String get pomodoroCustomDialogTitle;
+
   /// No description provided for @settingsPomodoroLongBreakLabel.
   ///
   /// In tr, this message translates to:
@@ -573,6 +801,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{minutes} dk'**
   String settingsMinutesUnit(int minutes);
+
+  /// No description provided for @settingsSectionSound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses'**
+  String get settingsSectionSound;
+
+  /// No description provided for @settingsAlarmSoundLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alarm sesi'**
+  String get settingsAlarmSoundLabel;
+
+  /// No description provided for @settingsAlarmSoundDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pomodoro veya mola bittiğinde yumuşak zil sesi çalar.'**
+  String get settingsAlarmSoundDesc;
+
+  /// No description provided for @settingsAlarmSoundTestAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesi test et'**
+  String get settingsAlarmSoundTestAction;
 
   /// No description provided for @settingsSectionTags.
   ///
@@ -697,8 +949,164 @@ abstract class AppLocalizations {
   /// No description provided for @syncFirebaseConfigHint.
   ///
   /// In tr, this message translates to:
-  /// **'Firebase Spark bağlantısı için --dart-define=FIREBASE_PROJECT_ID=... ve FIREBASE_API_KEY=... ile derleyin.'**
+  /// **'Senkronizasyonu etkinleştirmek için aşağıdan Firebase Project ID ve Web API Key girin (--dart-define ile de derlenebilir).'**
   String get syncFirebaseConfigHint;
+
+  /// No description provided for @syncConfigureFirebaseAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Firebase yapılandır'**
+  String get syncConfigureFirebaseAction;
+
+  /// No description provided for @syncEditFirebaseAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Firebase ayarları'**
+  String get syncEditFirebaseAction;
+
+  /// No description provided for @syncFirebaseDialogTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Firebase Spark Yapılandırması'**
+  String get syncFirebaseDialogTitle;
+
+  /// No description provided for @syncFirebaseProjectIdLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Project ID'**
+  String get syncFirebaseProjectIdLabel;
+
+  /// No description provided for @syncFirebaseProjectIdHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'ör. pomoflow-12345'**
+  String get syncFirebaseProjectIdHint;
+
+  /// No description provided for @syncFirebaseApiKeyLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Web API Key'**
+  String get syncFirebaseApiKeyLabel;
+
+  /// No description provided for @syncFirebaseApiKeyHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'ör. AIzaSy...'**
+  String get syncFirebaseApiKeyHint;
+
+  /// No description provided for @syncFirebaseDialogGuide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Firebase Console\'da Anonymous Auth\'u açın, Cloud Firestore oluşturun ve depodaki firestore.rules kurallarını yayınlayın.'**
+  String get syncFirebaseDialogGuide;
+
+  /// No description provided for @syncFirebaseFieldsRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Project ID ve Web API Key boş bırakılamaz.'**
+  String get syncFirebaseFieldsRequired;
+
+  /// No description provided for @syncFirebaseSaveAndTest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet ve bağlan'**
+  String get syncFirebaseSaveAndTest;
+
+  /// No description provided for @syncFirebaseClearAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantıyı kaldır'**
+  String get syncFirebaseClearAction;
+
+  /// No description provided for @syncFirebaseSavedNotice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Firebase yapılandırması kaydedildi; bağlantı test ediliyor.'**
+  String get syncFirebaseSavedNotice;
+
+  /// No description provided for @syncFirebaseClearedNotice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Firebase yapılandırması kaldırıldı.'**
+  String get syncFirebaseClearedNotice;
+
+  /// No description provided for @syncFirebaseEnvBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Derleme yapılandırması (--dart-define) aktif'**
+  String get syncFirebaseEnvBadge;
+
+  /// No description provided for @syncConnectedDevicesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlı cihazlar'**
+  String get syncConnectedDevicesTitle;
+
+  /// No description provided for @syncThisDeviceBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihaz'**
+  String get syncThisDeviceBadge;
+
+  /// No description provided for @syncConnectedDevicesEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka bir cihazı eşleştirdiğinizde burada rastgele adıyla görünecek.'**
+  String get syncConnectedDevicesEmpty;
+
+  /// No description provided for @syncDeviceRenameTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihaz adını düzenle'**
+  String get syncDeviceRenameTitle;
+
+  /// No description provided for @syncDeviceRenameHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihaz adı...'**
+  String get syncDeviceRenameHint;
+
+  /// No description provided for @syncDeviceRandomizeTooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rastgele isim üret'**
+  String get syncDeviceRandomizeTooltip;
+
+  /// No description provided for @syncDeviceRemoveConfirmTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihazı listeden kaldır'**
+  String get syncDeviceRemoveConfirmTitle;
+
+  /// No description provided for @syncDeviceRemoveConfirmBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihaz bağlı cihazlar listesinden kaldırılacak. Tekrar eşitlenirse yeniden görünebilir.'**
+  String get syncDeviceRemoveConfirmBody;
+
+  /// No description provided for @syncDeviceLastSeen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son görülme: {time}'**
+  String syncDeviceLastSeen(String time);
+
+  /// No description provided for @syncDevicePlatformWindows.
+  ///
+  /// In tr, this message translates to:
+  /// **'Windows'**
+  String get syncDevicePlatformWindows;
+
+  /// No description provided for @syncDevicePlatformAndroid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Android'**
+  String get syncDevicePlatformAndroid;
+
+  /// No description provided for @syncDevicePlatformOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer'**
+  String get syncDevicePlatformOther;
 
   /// No description provided for @settingsSectionDesktop.
   ///

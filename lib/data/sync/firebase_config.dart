@@ -18,4 +18,14 @@ class FirebaseConfig {
   final String apiKey;
 
   bool get isConfigured => projectId.isNotEmpty && apiKey.isNotEmpty;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is FirebaseConfig &&
+          other.projectId == projectId &&
+          other.apiKey == apiKey;
+
+  @override
+  int get hashCode => Object.hash(projectId, apiKey);
 }
